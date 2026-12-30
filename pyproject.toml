@@ -1,0 +1,23 @@
+[project]
+name = "novel-direction-forge"
+version = "1.3.0"
+description = "AI小说仿写立项本地化 Agent Skill：六轮定向对话、配方表、三道风格闸与跨书知识库（仅用 Python 标准库）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["novel", "pastiche", "direction", "chinese-webnovel", "tomato-novel", "agent-skill"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+]
+
+[tool.novel-direction-forge]
+# 本目录是一个 Agent Skill，不是可安装的 Python 包：
+# 脚本以 `python -X utf8 scripts/<name>.py` 方式直接运行，不需要 pip install。
+skill-entry = "SKILL.md"
+scripts-dir = "scripts"
+companion-skill = "novel-style-forge"

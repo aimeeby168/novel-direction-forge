@@ -1,0 +1,33 @@
+name: 💡 功能建议
+description: 新决策维度、新平台画像或流程改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请说明使用场景与期望产物；若涉及平台规则，请附来源与日期。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望功能与产物
+    validations:
+      required: true
+  - type: textarea
+    id: relation
+    attributes:
+      label: 与现有模块的关系
+      description: 是否属于六轮对话、配方表、三道风格闸、跨书知识库或交接流程？
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我确认不含未公开小说全文、密钥或个人隐私
+          required: true

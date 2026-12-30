@@ -1,0 +1,120 @@
+{
+  "schema": "novel-platform-profiles/v1",
+  "version": "1.0",
+  "updated": "2026-12-28",
+  "note": "平台约束表。数字取自平台公开帮助中心与作者福利公告（截至 2026-12），平台规则会变，落地前以作者后台当年公告为准。标注「经验值」的是业内做法，不是官方硬规则。",
+  "profiles": {
+    "番茄小说": {
+      "channel_default": "男频",
+      "model": "免费阅读 + 广告分成，算法推荐，无人工排榜",
+      "chapter_chars": {"target": 2200, "min": 1900, "max": 2600},
+      "paragraph_max_chars": 60,
+      "dialogue_ratio_target": 0.3,
+      "daily_words": {"normal": 4000, "advanced": 6000},
+      "milestones": {
+        "sign_min_words": 20000,
+        "evaluation_window": [80000, 150000],
+        "evaluation_requirements": [
+          "封面带清晰无遮挡的书名与笔名",
+          "作品字数达到 8 万字",
+          "发起推荐评估前连续 3 天每日更新 4000 字以上（请假不算连续）"
+        ],
+        "verify_period_days": 7,
+        "cold_start_words": 100000,
+        "cold_start_requirements": [
+          "已签约",
+          "满 10 万字",
+          "最近 7 天连续稳定更新",
+          "通过平台安全审核"
+        ],
+        "complete_rate_nodes": [300000, 500000, 800000, 1000000]
+      },
+      "hook_policy": {
+        "every_chapter": true,
+        "peak_every_chapters": 3,
+        "rhythm": "1 章铺垫 + 1 章发展 + 1 章高潮，广告位落在高潮前，用钩子拉读者看完广告",
+        "front_load_words": 80000,
+        "front_load_note": "前 8 万字是推荐评估的主要考察段，爽点与反转必须密集"
+      },
+      "gold_three": {
+        "chapters": 3,
+        "words": 6000,
+        "must": [
+          "第 1 章：主角是谁 + 他马上要失去什么（不给解法）",
+          "第 2 章：麻烦上门 + 他有个别人没有的东西（金手指露头，代价不提满）",
+          "第 3 章：第一次小胜兑现 + 更大的对手注意到他（抛出追读理由）"
+        ],
+        "forbid": ["开篇大段世界观说明", "主角回忆往事超过 300 字", "前三章无冲突的日常"]
+      },
+      "metrics": [
+        {"key": "章节读完率", "use": "定位流失章节，低于同类即改该章结尾"},
+        {"key": "章节追读率", "use": "验证期核心指标，决定能否进入更大流量池"},
+        {"key": "书架比", "use": "阅读人数与加书架人数之比，经验值 3:1~4:1 有盈利潜力，>5:1 偏差"},
+        {"key": "7 日追更人数", "use": "新书追更奖与留存判断"}
+      ],
+      "title_rules": [
+        "6–14 字，品类关键词前置（如 重生/我在/开局/签到/退婚）",
+        "一句话能看出主角处境或金手指，不要文艺抽象",
+        "避免生僻字、避免与站内爆款高度相似",
+        "书名与封面文字必须一致且无遮挡"
+      ],
+      "intro_rules": [
+        "3 行内讲清：主角是谁 / 遇到什么 / 有什么本事",
+        "第一句就抛冲突，不写背景",
+        "结尾留一句追读钩子（他没想到，三天后……）"
+      ],
+      "review_redlines": [
+        "涉政、涉军警敏感表述、真实机构与人物影射",
+        "色情低俗、露骨性描写",
+        "过度血腥暴力细节、虐待描写",
+        "涉黑涉毒、犯罪教学式细节",
+        "宣扬封建迷信、算命改运实操",
+        "医疗诊断与用药指导（写医术需模糊化）",
+        "未成年人不良引导、校园暴力美化",
+        "每章仅有 3 次修改机会，改前先想清楚"
+      ],
+      "checks": [
+        "单章 1900–2600 字，段落不超过 60 字",
+        "每章末尾有钩子（悬念/危机/反转/信息）",
+        "每 3 章至少一个明确高潮或反转",
+        "前 8 万字爽点密度不低于每 3 章一次",
+        "前三章完成黄金三章四件事",
+        "书名 6–14 字且与封面一致",
+        "简介 3 行内讲清主角/困境/本事",
+        "无审核红线内容"
+      ]
+    },
+    "通用免费站": {
+      "channel_default": "男频",
+      "model": "免费阅读 + 广告分成",
+      "chapter_chars": {"target": 2200, "min": 1800, "max": 2800},
+      "paragraph_max_chars": 70,
+      "dialogue_ratio_target": 0.28,
+      "daily_words": {"normal": 4000, "advanced": 6000},
+      "milestones": {"sign_min_words": 20000, "cold_start_words": 100000},
+      "hook_policy": {"every_chapter": true, "peak_every_chapters": 4},
+      "gold_three": {"chapters": 3, "words": 6000, "must": ["主角立住", "麻烦上门", "本事露头"]},
+      "metrics": [{"key": "读完率", "use": "定位流失"}, {"key": "追读率", "use": "留存"}],
+      "title_rules": ["6–14 字", "关键词前置"],
+      "intro_rules": ["3 行内讲清主角/困境/本事"],
+      "review_redlines": ["涉政", "色情", "过度血腥", "涉黑涉毒", "封建迷信"],
+      "checks": ["单章 1800–2800 字", "每章末尾有钩子", "每 4 章一个高潮"]
+    },
+    "付费站": {
+      "channel_default": "男频",
+      "model": "付费订阅（起点/晋江类）",
+      "chapter_chars": {"target": 3200, "min": 2500, "max": 4500},
+      "paragraph_max_chars": 90,
+      "dialogue_ratio_target": 0.25,
+      "daily_words": {"normal": 6000, "advanced": 9000},
+      "milestones": {"free_chapters": 200000},
+      "hook_policy": {"every_chapter": true, "peak_every_chapters": 8, "rhythm": "3–5 万字一个高潮，10–20 章一个推动主线的重要节点"},
+      "gold_three": {"chapters": 3, "words": 9000, "must": ["主角立住", "核心矛盾", "独特之处"]},
+      "metrics": [{"key": "订阅", "use": "收入"}, {"key": "追订", "use": "留存"}],
+      "title_rules": ["4–12 字", "可文艺但需有记忆点"],
+      "intro_rules": ["300 字内讲清看点"],
+      "review_redlines": ["涉政", "色情", "抄袭"],
+      "checks": ["单章 2500–4500 字", "每章末尾有钩子"]
+    }
+  }
+}

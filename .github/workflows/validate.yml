@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Preflight check
+        run: python -X utf8 scripts/preflight_check.py
+      - name: CLI help smoke test
+        shell: bash
+        run: |
+          python -X utf8 scripts/direction_forge.py --help
+          python -X utf8 scripts/recipe_map.py --help
+          python -X utf8 scripts/style_drills.py --help
+          python -X utf8 scripts/transfer.py --help
+          python -X utf8 scripts/settings_check.py --help
+          python -X utf8 scripts/scenes.py --help
+          python -X utf8 scripts/forge_ext.py --help
+          python -X utf8 scripts/preflight_check.py
